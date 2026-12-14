@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "martin.sysload",
+  "name": "System load",
+  "version": "1.0.0",
+  "author": "martin",
+  "description": "Download speed, GPU VRAM and RAM use with gauges",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "System load", "description": "Download speed, GPU VRAM and RAM use with gauges", "category": "System", "allowMultiple": false, "defaultSection": "right" }
+}

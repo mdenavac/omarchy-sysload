@@ -1,0 +1,9 @@
+{
+  "tooltip.net": "Download %1/s",
+  "tooltip.vram": "VRAM %1 / %2 GiB (%3)",
+  "tooltip.ram": "RAM %1 / %2 GiB (%3)",
+  "tooltip.open": "Click to open btop",
+  "unit.kb": "KB",
+  "unit.mb": "MB",
+  "unit.gb": "GB"
+}

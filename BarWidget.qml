@@ -187,10 +187,10 @@ BarWidget {
     }
   }
 
-  // Disk fill changes slowly: one df per minute.
+  // Disk fill changes slowly: one df per minute, killed after 10 s so a hung mount can't stall it.
   Process {
     id: dfProc
-    command: ["df", "-B1", "--output=used,size", "--", root.ssdPath]
+    command: ["timeout", "10", "df", "-B1", "--output=used,size", "--", root.ssdPath]
     stdout: StdioCollector { waitForEnd: true; onStreamFinished: root.parseDf(text) }
   }
   Timer {

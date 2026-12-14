@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "io.github.mdenavac.sysload",
   "name": "Minimal System Load",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "mdenavac",
-  "description": "Download speed, GPU VRAM and RAM use with gauges",
+  "description": "Download speed, CPU, GPU VRAM, RAM and SSD use as word gauges",
   "kinds": [
     "bar-widget"
   ],
@@ -13,7 +13,7 @@
   },
   "barWidget": {
     "displayName": "Minimal System Load",
-    "description": "Download speed, GPU VRAM and RAM use with gauges",
+    "description": "Download speed, CPU, GPU VRAM, RAM and SSD use as word gauges",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right"

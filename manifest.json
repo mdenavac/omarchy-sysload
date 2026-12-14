@@ -1,11 +1,22 @@
 {
   "schemaVersion": 1,
-  "id": "martin.sysload",
+  "id": "io.github.mdenavac.sysload",
   "name": "System load",
   "version": "1.0.0",
-  "author": "martin",
+  "author": "mdenavac",
   "description": "Download speed, GPU VRAM and RAM use with gauges",
-  "kinds": ["bar-widget"],
-  "entryPoints": { "barWidget": "BarWidget.qml" },
-  "barWidget": { "displayName": "System load", "description": "Download speed, GPU VRAM and RAM use with gauges", "category": "System", "allowMultiple": false, "defaultSection": "right" }
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "System load",
+    "description": "Download speed, GPU VRAM and RAM use with gauges",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "license": "MIT"
 }

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Io
 import qs.Commons
@@ -6,7 +7,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "martin.sysload"
+  moduleName: "io.github.mdenavac.sysload"
   implicitWidth: grid.implicitWidth + Style.space(17)
   implicitHeight: vertical ? grid.implicitHeight + Style.space(12) : barSize
 
@@ -43,8 +44,8 @@ BarWidget {
   function parseNet(text) {
     var total = 0
     var lines = text.split("\n")
-    for (var i = 2; i < lines.length; i++) {
-      var m = lines[i].match(/^\s*([^:\s]+):\s*(\d+)/)
+    for (let i = 2; i < lines.length; i++) {
+      const m = lines[i].match(/^\s*([^:\s]+):\s*(\d+)/)
       if (m && !virtualIface.test(m[1])) total += Number(m[2])
     }
     var now = Date.now()

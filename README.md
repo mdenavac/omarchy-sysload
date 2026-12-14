@@ -1,4 +1,4 @@
-# System load (Omarchy bar widget)
+# Minimal System Load (Omarchy bar widget)
 
 ![preview](preview.png)
 

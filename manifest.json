@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "io.github.mdenavac.sysload",
-  "name": "System load",
+  "name": "Minimal System Load",
   "version": "1.0.0",
   "author": "mdenavac",
   "description": "Download speed, GPU VRAM and RAM use with gauges",
@@ -12,7 +12,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "System load",
+    "displayName": "Minimal System Load",
     "description": "Download speed, GPU VRAM and RAM use with gauges",
     "category": "System",
     "allowMultiple": false,

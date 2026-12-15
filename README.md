@@ -6,7 +6,7 @@ Five words in your Omarchy bar, **NET CPU GPU RAM SSD**, and each word is the ga
 
 - **NET**: download speed, log scale from 10 KB/s to 1 Gbit/s (physical interfaces only; container, bridge and VPN links are skipped)
 - **CPU**: CPU load across all cores
-- **GPU**: NVIDIA VRAM in use (hidden without `nvidia-smi`)
+- **GPU**: VRAM in use, NVIDIA via `nvidia-smi` or AMD via the `amdgpu` driver (hidden when neither is found)
 - **RAM**: memory in use (total minus available)
 - **SSD**: disk space used on `/` or a mount point of your choice
 
@@ -38,7 +38,7 @@ Samples every 2 s (disk every minute) and pauses while a fullscreen window cover
 ## Dependencies
 
 - Omarchy 4.5 / 4.6+
-- Optional: `nvidia-smi` (NVIDIA driver) for GPU
+- Optional for GPU: `nvidia-smi` (NVIDIA driver), or an AMD GPU on the `amdgpu` driver (nothing to install)
 - Optional: `btop` for the click (ships with Omarchy)
 
 ## Install

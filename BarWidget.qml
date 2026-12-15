@@ -33,6 +33,9 @@ BarWidget {
   property real cpuLastTotal: 0
   property real vramUsed: 0   // MiB
   property real vramTotal: 0
+  // "nvidia", an amdgpu sysfs device directory, or "" when neither is found.
+  property string gpuSource: ""
+  readonly property bool amdGpu: gpuSource.startsWith("/")
   property real ramUsed: 0    // KiB
   property real ramTotal: 0
   property real ssdUsed: 0        // bytes
@@ -159,6 +162,30 @@ BarWidget {
   FileView { id: memFile; path: "/proc/meminfo"; printErrors: false; onLoaded: root.parseMem(text()) }
   FileView { id: statFile; path: "/proc/stat"; printErrors: false; onLoaded: root.parseCpu(text()) }
 
+  // AMD: the kernel reports VRAM in bytes; total never changes, so it is read once.
+  function bytesToMib(text) { const n = Number(text.trim()); return isFinite(n) && n >= 0 ? n / 1048576 : -1 }
+  FileView {
+    id: vramTotalFile
+    path: root.amdGpu ? root.gpuSource + "/mem_info_vram_total" : ""
+    printErrors: false
+    onLoaded: { const v = root.bytesToMib(text()); if (v > 0) root.vramTotal = v }
+  }
+  FileView {
+    id: vramUsedFile
+    path: root.amdGpu ? root.gpuSource + "/mem_info_vram_used" : ""
+    printErrors: false
+    onLoaded: { const v = root.bytesToMib(text()); if (v >= 0) root.vramUsed = v }
+  }
+
+  // Pick the GPU once: nvidia-smi when installed, else the first amdgpu card.
+  // shortcut: first amdgpu card only; pick by size if multi-AMD-GPU users ask.
+  Process {
+    id: gpuDetect
+    command: ["sh", "-c", "command -v nvidia-smi >/dev/null && { echo nvidia; exit; }; for f in /sys/class/drm/card[0-9]*/device/mem_info_vram_total; do [ -r \"$f\" ] && { echo \"${f%/*}\"; exit; }; done"]
+    stdout: StdioCollector { waitForEnd: true; onStreamFinished: root.gpuSource = text.trim() }
+  }
+  Component.onCompleted: gpuDetect.running = true
+
   Timer {
     interval: root.intervalMs
     running: root.sampling
@@ -168,6 +195,7 @@ BarWidget {
       if (root.shows("NET")) netFile.reload()
       if (root.shows("RAM")) memFile.reload()
       if (root.shows("CPU")) statFile.reload()
+      if (root.shows("GPU") && root.amdGpu) vramUsedFile.reload()
     }
   }
   // A paused gap would read as one slow sample; start the rates over instead.
@@ -175,7 +203,7 @@ BarWidget {
 
   // One long-lived nvidia-smi looping itself is far cheaper than spawning it per sample.
   Process {
-    running: root.sampling && root.shows("GPU")
+    running: root.sampling && root.shows("GPU") && root.gpuSource === "nvidia"
     command: ["nvidia-smi", "--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits", "-lms", String(root.intervalMs)]
     stdout: SplitParser {
       onRead: function(line) {

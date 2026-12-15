@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.mdenavac.sysload",
   "name": "Minimal System Load",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": "mdenavac",
   "description": "Download speed, CPU, GPU VRAM, RAM and SSD use as word gauges",
   "kinds": [
